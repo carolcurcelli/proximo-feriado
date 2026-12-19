@@ -1,149 +1,91 @@
-(function() {
-
+(() => {
+    const { region, year, retry, syncURL, holidaysFor, format, message, showPhoto, showRegionalPhoto } = holidaySite;
+    const yearSelection = document.getElementById('year');
     const calendar = document.getElementById('calendar');
-    const stateSelection = document.getElementById('state');
-    const year = document.getElementById('year');
-    const starterDate = new Date();
-    const currentYear = starterDate.getFullYear();
-    let feriadoAPI = '';
-    const christmas = new Date(`${currentYear}-12-25`);
-    let mixHolidays;
-    let author = document.getElementById('author');
+    let latestRequest = 0;
 
-    year.innerText = currentYear;
+    for (const optionYear of [year - 1, year, year + 1]) {
+        yearSelection.add(new Option(optionYear, optionYear));
+    }
+    const yearFromURL = new URLSearchParams(location.search).get('ano');
+    yearSelection.value = [...yearSelection.options].some(option => option.value === yearFromURL)
+        ? yearFromURL
+        : year;
 
-    if (starterDate <= christmas) {
-        feriadoAPI = `https://brasilapi.com.br/api/feriados/v1/${currentYear}`
-    } else {
-        feriadoAPI = `https://brasilapi.com.br/api/feriados/v1/${currentYear + 1}`;
+    function makeEntry(holiday) {
+        const entry = document.createElement('li');
+        entry.className = 'calendar-entry';
+
+        const date = document.createElement('time');
+        date.dateTime = holiday.date;
+        const dayNumber = document.createElement('span');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = format(holiday.date, 'short');
+        date.append(dayNumber, ' ', format(holiday.date, 'weekday'));
+
+        const name = document.createElement('span');
+        name.className = 'holiday-label';
+        name.textContent = holiday.name;
+
+        const kind = document.createElement('span');
+        kind.className = 'holiday-kind';
+        const kinds = { national: 'Nacional', estadual: 'Estadual', comercio: 'Comércio local' };
+        kind.classList.toggle('holiday-kind--regional', holiday.type !== 'national');
+        kind.textContent = kinds[holiday.type];
+        entry.append(date, name, kind);
+        return entry;
     }
 
-    const request = new XMLHttpRequest()
-    request.open('GET', `${feriadoAPI}`, true)
-    request.onload = function() {
-        const url = JSON.parse(this.response)
-        if (request.status >= 200 && request.status < 400) {
-            let nationalHolidays = new Array();
-            url.forEach(holiday => {
-                nationalHolidays.push(holiday);
-            });
-            nationalHolidays.forEach(holiday => {
-                holiday.date = holiday.date.substring(5);
-            })
+    function render(holidays) {
+        const content = document.createDocumentFragment();
+        let previousMonth;
+        let list;
 
-            function printNationalHolidays() {
-                let headerRow = document.createElement('tr');
-                headerRow.innerHTML = `
-        <th>Feriado</th>
-        <th>Tipo</th>
-        <th>Data</th>
-        <th>Dia</th>
-    `;
-                calendar.appendChild(headerRow);
-                for (i = 0; i < nationalHolidays.length; i++) {
-                    let tr = document.createElement('tr');
-                    let nationalHolidayWeekday = `${currentYear}-${nationalHolidays[i].date}`;
-
-                    tr.innerHTML = `
-                            <td data-th="Feriado">${nationalHolidays[i].name === 'Confraternização mundial' ? 'Ano Novo' : nationalHolidays[i].name}</td>
-                            <td data-th="Tipo">${nationalHolidays[i].type === 'national' ? 'Nacional' : 'Estadual'}</td>
-                            <td data-th="Data">${nationalHolidays[i].date.split("-").reverse().join("/")}</td>
-                            <td data-th="Dia">${new Date(nationalHolidayWeekday).toLocaleDateString('pt-BR', {  weekday: 'long', timeZone: 'gmt'  })}</td>
-                            `
-                    calendar.appendChild(tr);
-                }
+        for (const holiday of holidays) {
+            const month = holiday.date.slice(0, 7);
+            if (month !== previousMonth) {
+                const section = document.createElement('section');
+                section.className = 'calendar-month';
+                const heading = document.createElement('h2');
+                heading.textContent = format(holiday.date, 'month');
+                list = document.createElement('ol');
+                list.className = 'calendar-list';
+                list.setAttribute('role', 'list');
+                section.append(heading, list);
+                content.append(section);
+                previousMonth = month;
             }
-            printNationalHolidays();
+            list.append(makeEntry(holiday));
+        }
+        calendar.replaceChildren(content);
+    }
 
-            stateSelection.addEventListener('change', (e) => {
-                const projectURL = 'https://qualproximoferiado.com.br/';
-                const selectedState = stateSelection.value;
-                fetch(`${projectURL}/assets/data/${selectedState}.json`)
-                    .then((response) => response.json())
-                    .then((json) => {
-                        // Assuming json is an array of holiday objects
-                        function printMixHolidays() {
-                            // Limpa o conteúdo de calendar
-                            calendar.innerHTML = '';
-                            // Add header row
-                            let headerRow = document.createElement('tr');
-                            headerRow.innerHTML = `
-                                    <th>Feriado</th>
-                                    <th>Tipo</th>
-                                    <th>Data</th>
-                                    <th>Dia</th>
-                                `;
-                            calendar.appendChild(headerRow);
-                            if (selectedState !== 'all' &&
-                                selectedState !== 'goias' &&
-                                selectedState !== 'parana') {
-                                mixHolidays = nationalHolidays.concat(json);
-                            } else {
-                                mixHolidays = nationalHolidays;
-                            }
+    async function update() {
+        const request = ++latestRequest;
+        const selectedYear = Number(yearSelection.value);
+        const selectedRegion = region.value;
+        syncURL(selectedYear);
+        calendar.replaceChildren();
+        message(`Carregando o calendário de ${selectedYear}…`);
+        showPhoto();
+        if (selectedRegion !== 'all') {
+            showRegionalPhoto(selectedRegion, () => request === latestRequest);
+        }
 
-                            mixHolidays.sort((a, b) => {
-                                if (a.date > b.date) return 1;
-                                if (a.date < b.date) return -1;
-                                return 0;
-                            });
-
-                            for (let i = 0; i < mixHolidays.length; i++) {
-                                let tr = document.createElement('tr');
-                                let nationalHolidayWeekday = `${currentYear}-${mixHolidays[i].date}`;
-                                tr.innerHTML = `
-                                        <td data-th="Feriado">${mixHolidays[i].name === 'Confraternização mundial' ? 'Ano Novo' : mixHolidays[i].name}</td>
-                                        <td data-th="Tipo">${mixHolidays[i].type === 'national' ? 'Nacional' : 'Estadual'}</td>
-                                        <td data-th="Data">${mixHolidays[i].date.split("-").reverse().join("/")}</td>
-                                        <td data-th="Dia">${new Date(nationalHolidayWeekday).toLocaleDateString('pt-BR', {  weekday: 'long', timeZone: 'gmt'  })}</td>
-                                    `;
-                                calendar.appendChild(tr);
-                            }
-                        }
-                        printMixHolidays();
-                        console.log(mixHolidays);
-
-
-                        // You can perform any further processing here if needed
-                    })
-                    .catch((error) => {
-                        console.error('Error fetching data:', error);
-                    });
-                fetch(`${projectURL}/assets/data/estados.json`)
-                    .then((response) => response.json())
-                    .then((json) => {
-                        function printCredits() {
-                            let i = 0;
-                            while (i < json.length) {
-                                if (json[i].slug === selectedState) {
-                                    document.body.className = selectedState;
-                                    author.innerHTML = `Fotografia por <a href="${json[i].url}">${json[i].author}</a>`
-                                    break
-                                }
-                                i++;
-                            }
-                        }
-                        printCredits();
-                    })
-                    .catch((error) => {
-                        console.error('Error fetching data:', error);
-                    });
-            });
-
-        } else {
-            const errorMessage = document.createElement('marquee')
-            errorMessage.textContent = `Gah, it's not working!`
-            app.appendChild(errorMessage)
-
+        try {
+            const holidays = await holidaysFor(selectedYear, selectedRegion);
+            if (request !== latestRequest) return;
+            render(holidays);
+            message(`${holidays.length} datas em ${selectedYear}`);
+        } catch {
+            if (request !== latestRequest) return;
+            message('Não foi possível carregar o calendário. Tente novamente.', { error: true });
         }
     }
-    request.send()
 
-    let vh = window.innerHeight * 0.01;
-    document.documentElement.style.setProperty('--vh', `${vh}px`);
-    window.addEventListener('resize', () => {
-        let vh = window.innerHeight * 0.01;
-        document.documentElement.style.setProperty('--vh', `${vh}px`);
-    });
-
+    document.getElementById('filters').hidden = false;
+    region.addEventListener('change', update);
+    yearSelection.addEventListener('change', update);
+    retry.addEventListener('click', update);
+    update();
 })();

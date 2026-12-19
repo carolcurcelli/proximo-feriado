@@ -1,26 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
-        <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0">
-        <title>Qual é o próximo feriado? | Próximo feriado estadual e nacional</title>
-        <meta name="description" content="Descubra aqui qual o próximo feriado nacional ou estadual e planeje-se!">
-        <link rel="canonical" href="https://qualproximoferiado.com.br">
-        <link rel="icon" href="assets/img/favicon.png"/>
-        <link rel="stylesheet" href="assets/css/reset.css">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calendário de feriados nacionais e estaduais | Próximo Feriado</title>
+        <meta name="description" content="Consulte o calendário de feriados nacionais e estaduais no Brasil. Escolha o ano e o estado para ver as datas e os dias da semana.">
+        <link rel="canonical" href="https://qualproximoferiado.com.br/calendario">
+        <link rel="icon" href="assets/img/favicon.png" type="image/png">
         <link rel="stylesheet" href="assets/css/style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+        <meta name="theme-color" content="#f8f5ee">
         <meta property="og:locale" content="pt_BR">
-        <meta property="og:description" content="Descubra aqui qual o próximo feriado nacional ou estadual e planeje-se!">
-        <meta property="og:title" content="Qual é o próximo feriado? | Próximo feriado estadual e nacional">
-        <meta property="og:site_name" content="Qual é o próximo feriado?">
-        <meta property="og:url" content="https://qualproximoferiado.com.br/">
-        <meta property="og:image" content="https://qualproximoferiado.com.br/assets/img/thumb.png">
-        <meta property="og:image:alt" content="Thumbnail do site">
         <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Qual é o próximo feriado?">
+        <meta property="og:title" content="Calendário de feriados nacionais e estaduais | Próximo Feriado">
+        <meta property="og:description" content="Consulte o calendário de feriados nacionais e estaduais no Brasil. Escolha o ano e o estado para ver as datas e os dias da semana.">
+        <meta property="og:url" content="https://qualproximoferiado.com.br/calendario">
+        <meta property="og:image" content="https://qualproximoferiado.com.br/assets/img/thumb.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Qual é o próximo feriado? Feriados nacionais e estaduais no Brasil">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="theme-color" content="#000000">
+        <script src="assets/js/holidays.js" defer></script>
+        <script src="assets/js/calendar.js" defer></script>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ20HF2D78"></script>
         <script>
@@ -32,60 +36,84 @@
         </script>
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1612691991066304"
         crossorigin="anonymous"></script>
-        <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=66017fa388484200124fca60&product=inline-share-buttons&source=platform" async="async"></script>
+        <script src="https://platform-api.sharethis.com/js/sharethis.js#property=66017fa388484200124fca60&product=inline-share-buttons&source=platform" async></script>
     </head>
-    <body class="holiday">
-        <section class="holiday__wrapper calendar">
-            <article class="holiday__message">
-                <select name="state" class="state-select" id="state">
-                    <option value="all" data-label="nacional">Feriados nacionais</option>
-                    <option value="acre" data-label="no estado do Acre">Acre</option>
-                    <option value="alagoas" data-label="no estado do Alagoas">Alagoas</option>
-                    <option value="amapa" data-label="no estado do Amapá">Amapá</option>
-                    <option value="amazonas" data-label="no estado do Amazonas">Amazonas</option>
-                    <option value="bahia" data-label="no estado da Bahia">Bahia</option>
-                    <option value="ceara" data-label="no estado do Ceará">Ceará</option>
-                    <option value="distrito-federal" data-label="no Distrito Federal">Distrito Federal</option>
-                    <option value="espirito-santo" data-label="no estado do Espírito Santo">Espírito Santo</option>
-                    <option value="goias" data-label="no estado de Goiás">Goiás</option>
-                    <option value="maranhao" data-label="no estado do Maranhão">Maranhão</option>
-                    <option value="mato-grosso" data-label="no estado do Mato Grosso">Mato Grosso</option>
-                    <option value="mato-grosso-do-sul" data-label="no estado do Mato Grosso do Sul">Mato Grosso do Sul</option>
-                    <option value="minas-gerais" data-label="no estado de Minas Gerais">Minas Gerais</option>
-                    <option value="para" data-label="no estado do Pará">Pará</option>
-                    <option value="paraiba" data-label="no estado da Paraíba">Paraíba</option>
-                    <option value="parana" data-label="no estado do Paraná">Paraná</option>
-                    <option value="pernambuco" data-label="no estado de Pernambuco">Pernambuco</option>
-                    <option value="piaui" data-label="no estado do Piauí">Piauí</option>
-                    <option value="rio-de-janeiro" data-label="no estado do Rio de Janeiro">Rio de Janeiro</option>
-                    <option value="rio-grande-do-norte" data-label="no estado do Rio Grande do Norte">Rio Grande do Norte</option>
-                    <option value="rio-grande-do-sul" data-label="no estado do Rio Grande do Sul">Rio Grande do Sul</option>
-                    <option value="rondonia" data-label="no estado de Rondônia">Rondônia</option>
-                    <option value="roraima" data-label="no estado de Roraima">Roraima</option>
-                    <option value="santa-catarina" data-label="no estado de Santa Catarina">Santa Catarina</option>
-                    <option value="sao-paulo" data-label="no estado de São Paulo">São Paulo</option>
-                    <option value="sergipe" data-label="no estado do Sergipe">Sergipe</option>
-                    <option value="tocantins" data-label="no estado do Tocantins">Tocantins</option>
-                </select>
-                <h1 id="name">
-                    Calendário de feriados
-                </h1>
-                <p>Calendário de feriados de <span id="year">2024</span></p>
-                <div>
-                    <table class="calendar_list" id="calendar">
-                    </table>
+    <body>
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <a class="site-name" href="./" data-region-link>Próximo Feriado</a>
+                <nav class="site-nav" aria-label="Navegação principal">
+                    <a href="./" data-region-link>Próximo feriado</a>
+                    <a href="./calendario" aria-current="page" data-region-link>Calendário</a>
+                </nav>
+            </div>
+        </header>
+        <main class="page" id="conteudo" tabindex="-1">
+            <section class="panel" aria-labelledby="page-title">
+                <div class="calendar-intro">
+                    <div class="calendar-heading">
+                        <h1 id="page-title">Calendário de feriados</h1>
+                        <p class="intro">Veja as datas e os dias da semana dos feriados nacionais e estaduais no Brasil.</p>
+                        <div class="filters" id="filters" hidden>
+                            <div class="field">
+                                <label for="state">Estado ou Distrito Federal</label>
+                                <select name="estado" id="state">
+                                    <option value="all">Brasil · datas nacionais</option>
+                                    <option value="acre">Acre</option>
+                                    <option value="alagoas">Alagoas</option>
+                                    <option value="amapa">Amapá</option>
+                                    <option value="amazonas">Amazonas</option>
+                                    <option value="bahia">Bahia</option>
+                                    <option value="ceara">Ceará</option>
+                                    <option value="distrito-federal">Distrito Federal</option>
+                                    <option value="espirito-santo">Espírito Santo</option>
+                                    <option value="goias">Goiás</option>
+                                    <option value="maranhao">Maranhão</option>
+                                    <option value="mato-grosso">Mato Grosso</option>
+                                    <option value="mato-grosso-do-sul">Mato Grosso do Sul</option>
+                                    <option value="minas-gerais">Minas Gerais</option>
+                                    <option value="para">Pará</option>
+                                    <option value="paraiba">Paraíba</option>
+                                    <option value="parana">Paraná</option>
+                                    <option value="pernambuco">Pernambuco</option>
+                                    <option value="piaui">Piauí</option>
+                                    <option value="rio-de-janeiro">Rio de Janeiro</option>
+                                    <option value="rio-grande-do-norte">Rio Grande do Norte</option>
+                                    <option value="rio-grande-do-sul">Rio Grande do Sul</option>
+                                    <option value="rondonia">Rondônia</option>
+                                    <option value="roraima">Roraima</option>
+                                    <option value="santa-catarina">Santa Catarina</option>
+                                    <option value="sao-paulo">São Paulo</option>
+                                    <option value="sergipe">Sergipe</option>
+                                    <option value="tocantins">Tocantins</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="year">Ano</label>
+                                <select name="ano" id="year"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo calendar-photo" aria-hidden="true"></div>
                 </div>
-                <p><a href="/" class="calendar_link">Voltar</a></p>
-            </article>
-            <article class="sharethis__wrapper">
-                <p class="sharethis-title">Compartilhe:</p>
+                <div class="calendar-content">
+                    <p id="status" class="status" role="status"></p>
+                    <button type="button" class="button button--secondary" id="retry" hidden>Tentar novamente</button>
+                    <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
+                    <div id="calendar"></div>
+                </div>
+            </section>
+            <section class="guide" aria-labelledby="guide-title">
+                <h2 id="guide-title">Como consultar o calendário</h2>
+                <p>Escolha um estado para ver os feriados estaduais junto das datas nacionais. Para saber quantos dias faltam, consulte o <a href="./" data-region-link>próximo feriado</a>.</p>
+            </section>
+            <section class="sharing" aria-label="Compartilhamento">
+                <p>Compartilhe</p>
                 <div class="sharethis-inline-share-buttons"></div>
-            </article>
-        </section>
-        <section class="ad">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1612691991066304"
-                crossorigin="anonymous"></script>
-            <!-- Bloco 1 -->
+            </section>
+        </main>
+        <aside class="ad" aria-label="Publicidade">
             <ins class="adsbygoogle"
                 style="display:block"
                 data-ad-client="ca-pub-1612691991066304"
@@ -95,12 +123,11 @@
             <script>
                 (adsbygoogle = window.adsbygoogle || []).push({});
             </script>
-        </section>
-        <section class="disclaimer">
-            <p id="author">Fotografia fornecida por <a href="https://pexels.com" rel="nofollow">Pexels</a></p>
+        </aside>
+        <footer class="disclaimer">
+            <p id="author">Fotografia fornecida por <a href="https://www.pexels.com/" rel="nofollow">Pexels</a></p>
             <p>Datas fornecidas por <a href="https://brasilapi.com.br/" rel="nofollow">BrasilAPI</a></p>
             <p>Desenvolvido por <a href="https://carolsantos.dev/">Carol Curcelli</a></p>
-        </section>
-        <script src="assets/js/calendar.js"></script>
+        </footer>
     </body>
 </html>

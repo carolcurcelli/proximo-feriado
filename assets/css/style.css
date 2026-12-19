@@ -1,351 +1,409 @@
+:root {
+    color-scheme: light;
+    --page: #f8f5ee;
+    --surface: #fffdf8;
+    --ink: #222e29;
+    --muted: #46554e;
+    --line: #e5ded1;
+    --accent: #963e29;
+    --accent-hover: #76311f;
+    --tint: #eff1e8;
+    --focus: #176450;
+    --photo-default: url('../img/holiday5.jpg');
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
-    background-size: cover;
-    font-family: 'Roboto', sans-serif;
-    height: 100vh;
-    max-height: 100vh;
-}
-
-a {
-    color: #3498db;
-    text-decoration: none;
-}
-
-.holiday__wrapper {
+    min-height: 100vh;
+    margin: 0;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100%;
     flex-direction: column;
+    background: var(--page);
+    color: var(--ink);
+    font: 1rem/1.5 'Roboto', system-ui, sans-serif;
 }
 
-.holiday__message {
-    text-align: center;
-    backdrop-filter: blur(12px);
-    border: 1px solid rgb(253 236 241 / 25%);
-    border-radius: 4px;
-    box-shadow: 0 26px 42px rgb(207 158 158 / 10%);
-    padding: 2em;
-    margin: 1.5em;
-    height: 9em;
+[hidden] {
+    display: none !important;
 }
 
-.holiday__message div {
-    margin-bottom:1em;
+h1, h2, h3, p, ol {
+    margin: 0;
 }
 
-.sharethis__wrapper {
-    height: 4em;
-}
-
-.calendar_link {
-    color: inherit;
-    text-decoration: underline;
-    font-size: .85rem;
+h1, .holiday-result h2 {
+    font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    line-height: 1;
 }
 
 h1 {
-    font-weight: 400;   
+    max-inline-size: 15ch;
+    font-size: clamp(2.65rem, 2rem + 3.4vw, 5.4rem);
 }
 
-#name {
-    font-family: 'Bebas Neue';
-    display: block;
-    font-size: 3rem;
+a {
+    color: var(--accent);
+    text-underline-offset: .2em;
 }
 
-.disclaimer {
+:where(a, button, select):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.skip-link {
     position: absolute;
-    bottom: 0;
-    text-align: center;
-    left: 0;
-    right: 0;
-    background: #000;
-    padding: 1em;
-    font-size: .7em;
-    color: #ffffff;
+    z-index: 1;
+    top: .75rem;
+    left: .75rem;
+    padding: .65rem 1rem;
+    background: var(--surface);
+    transform: translateY(-180%);
 }
 
-.disclaimer p {
-    display: inline;
+.skip-link:focus {
+    transform: none;
 }
 
-.disclaimer p:after {
-    content: '|';
-    padding: 0 1em;
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
 }
 
-.disclaimer p:last-child:after {
-    content: '';
+.site-header__inner, .page, .ad {
+    width: min(100% - 2 * clamp(.875rem, 4vw, 2.5rem), 72rem);
+    margin-inline: auto;
 }
 
-.github-corner {
-    position: absolute;
-    top: 0px;
-    border: 0px;
-    right: 0px;
-    z-index: 20;
+.site-header__inner {
+    min-height: 4.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+    padding-block: .5rem;
 }
 
-.github-corner:hover .octo-arm {
-    animation:octocat-wave 560ms ease-in-out
+.site-name {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    text-decoration: none;
+    font-size: 1.25rem;
 }
 
-@keyframes octocat-wave{
-    0%,100%{transform:rotate(0)}
-    20%,60%{transform:rotate(-25deg)}
-    40%,80%{transform:rotate(10deg)}
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
 }
 
-.sharethis-title {
-    font-size: .8em;
-    margin-bottom: 1em;
-    text-align: center;
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
 }
 
-.state-select {
-    color: inherit;
-    font-size: .9rem;
-    margin-bottom: 1.5em;
-    border: solid 1px;
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+    color: var(--accent);
+    background: #f5e8df;
 }
 
-.state-select option {
-    color: #000000;
+.page {
+    flex: 1;
+    padding-block: clamp(1rem, 4vw, 3rem) 1.25rem;
 }
 
-/* BACKGROUNDS */
+.panel {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 12px 36px rgb(44 34 24 / 8%);
+}
 
-.holiday, .all {
-    background-image: url('../../assets/img/holiday5.jpg');
-    color: #000000;
+.hero, .calendar-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+}
+
+.hero__content, .calendar-heading, .calendar-content {
+    padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.intro {
+    max-width: 48ch;
+    margin-top: .85rem;
+    color: var(--muted);
+}
+
+.photo {
+    background-color: #d5ded0;
+    background-image: var(--photo-default);
     background-size: cover;
-}
-
-.holiday.confraternização-mundial {
-    background-image: url('../../assets/img/ano-novo.jpg');
-    color: #ffffff;
-}
-
-.holiday.carnaval {
-    background-image: url('../../assets/img/carnaval.jpg');
-    color: #ffffff;
-}
-
-.holiday.sexta-feira-santa {
-    background-image: url('../../assets/img/sexta-feira-santa.jpg');
-    color: #ffffff;
-}
-
-.holiday.páscoa {
-    background-image: url('../../assets/img/pascoa.jpg');
-    background-position: bottom;
-}
-
-.holiday.tiradentes {
-    background-image: url('../../assets/img/tiradentes.jpg');
-}
-
-.holiday.dia-do-trabalho {
-    background-image: url('../../assets/img/dia-do-trabalho.jpg');
-}
-
-.holiday.corpus-christi {
-    background-image: url('../../assets/img/corpus-christi.jpg');
-    background-position: center;
-    color: #ffffff;
-}
-
-.holiday.independência-do-brasil {
-    background-image: url('../../assets/img/independencia-do-brasil.jpg');
-    background-position: 50% 65%;
-    color: #ffffff;
-}
-
-.holiday.nossa-senhora-aparecida {
-    background-image: url('../../assets/img/nossa-senhora.jpg');
-    color: #ffffff;
-}
-
-.holiday.finados {
-    background-image: url('../../assets/img/finados.jpg');
     background-position: center;
 }
 
-.holiday.proclamação-da-república {
-    background-image: url('../../assets/img/proclamacao-da-republica.jpg');
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .75rem 1rem;
+    margin-top: 1.5rem;
 }
 
-.holiday.natal {
-    background-image: url('../../assets/img/natal.jpg');
-    color: #ffffff;
+.field {
+    flex: 1 1 14rem;
+    min-width: 0;
+    max-width: 25rem;
 }
 
-/* CALENDAR */
-
-.calendar .holiday__message {
-    width: 90vw;
-    height: 100%;
+.field:has(#year) {
+    flex: 0 1 7rem;
 }
 
-.calendar_list {
-    text-align: left;
-    margin:  1em auto;
+.field label {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .9rem;
+    font-weight: 700;
 }
 
-.calendar_list th {
-    font-weight: bold;
+.field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .55rem .65rem;
+    border: 1px solid #858e86;
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
 }
 
-.calendar_list th, .calendar_list td {
-    padding: .1em .2em;
-    border: solid 1px;
+.status {
+    margin-top: 1rem;
+    color: var(--muted);
 }
 
-.calendar td:nth-child(4) {
+.status:empty {
+    margin: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.holiday-result {
+    display: grid;
+    gap: .4rem;
+    margin-top: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border-radius: .75rem;
+    background: var(--tint);
+}
+
+.holiday-result h2 {
+    color: var(--accent);
+    font-size: clamp(2rem, 1.45rem + 2vw, 3.2rem);
+    overflow-wrap: anywhere;
+}
+
+.countdown {
+    font-weight: 700;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    margin-top: 1.25rem;
+    padding: .65rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: .55rem;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--accent-hover);
+    color: #fff;
+}
+
+.button--secondary {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.calendar-intro {
+    border-bottom: 1px solid var(--line);
+}
+
+.calendar-content {
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.calendar-content > .status {
+    margin-top: 0;
+    margin-bottom: .9rem;
+}
+
+.calendar-content > .status:empty {
+    margin: 0;
+}
+
+.calendar-month + .calendar-month {
+    margin-top: 1.65rem;
+}
+
+.calendar-month h2 {
+    margin-bottom: .6rem;
+    font-size: 1.15rem;
     text-transform: capitalize;
 }
 
-.calendar .holiday__message {
-    background-color: ;
-    filter: grayscale(40%);
-    background-color: #ffffff4f;
-    backdrop-filter: blur(22px);
-    width: 100%;
-    max-width: 50em;
-    min-width: 10vw;
+.calendar-list {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: .5rem;
 }
 
-.acre {
-    background-image: url('../../assets/img/acre.jpg');
-    background-position: center;
+.calendar-entry {
+    display: grid;
+    grid-template-columns: minmax(7.25rem, .38fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .35rem 1rem;
+    padding: .7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
 }
 
-.alagoas {
-    background-image: url('../../assets/img/alagoas.jpg');
-    background-position: center;
+.calendar-entry time {
+    display: grid;
+    gap: .05rem;
+    color: var(--muted);
+    font-size: .875rem;
 }
 
-.amapa {
-    background-image: url('../../assets/img/amapa.jpg');
-    background-position: center;
+.day-number {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-.amazonas {
-    background-image: url('../../assets/img/amazonas.jpg');
-    background-position: center;
+.holiday-label {
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
-.bahia {
-    background-image: url('../../assets/img/bahia.jpg');
-    background-position: center;
+.holiday-kind {
+    justify-self: start;
+    padding: .15rem .55rem;
+    border-radius: .35rem;
+    background: var(--tint);
+    color: var(--muted);
+    font-size: .82rem;
 }
 
-.ceara {
-    background-image: url('../../assets/img/ceara.jpg');
-    background-position: center;
+.holiday-kind--regional {
+    background: #f5e8df;
+    color: var(--accent);
 }
 
-.distrito-federal {
-    background-image: url('../../assets/img/distrito-federal.jpg');
-    background-position: center;
+.guide, .sharing {
+    margin-top: 1.5rem;
+    padding-inline: .25rem;
 }
 
-.espirito-santo {
-    background-image: url('../../assets/img/espirito-santo.jpg');
-    background-position: center;
+.guide {
+    max-width: 70ch;
+    color: var(--muted);
 }
 
-.goias {
-    background-image: url('../../assets/img/goias.jpg');
-    background-position: center;
+.guide h2 {
+    color: var(--ink);
+    font-size: 1.15rem;
+    margin-bottom: .35rem;
 }
 
-.maranhao {
-    background-image: url('../../assets/img/maranhao.jpg');
-    background-position: center;
+.sharing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    color: var(--muted);
 }
 
-.mato-grosso {
-    background-image: url('../../assets/img/mato-grosso.jpg');
-    background-position: center;
+.sharing:has(.sharethis-inline-share-buttons:empty) {
+    display: none;
 }
 
-.mato-grosso-do-sul {
-    background-image: url('../../assets/img/mato-grosso-do-sul.jpg');
-    background-position: center;
+.sharing > div {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left !important;
 }
 
-.minas-gerais {
-    background-image: url('../../assets/img/minas-gerais.jpg');
-    background-position: center;
+.ad ins {
+    max-width: 100%;
 }
 
-.para {
-    background-image: url('../../assets/img/para.jpg');
-    background-position: center;
+.disclaimer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem 1.5rem;
+    padding: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .875rem;
+    text-align: center;
 }
 
-.paraiba {
-    background-image: url('../../assets/img/paraiba.jpg');
-    background-position: center;
+@media (max-width: 45rem) {
+    .hero, .calendar-intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__photo {
+        min-height: clamp(8rem, 35vw, 18rem);
+    }
+
+    .calendar-photo {
+        min-height: clamp(5rem, 20vw, 10rem);
+    }
 }
 
-.parana {
-    background-image: url('../../assets/img/parana.jpg');
-    background-position: 0 35%;
-}
+@media (max-width: 32rem) {
+    .calendar-entry {
+        grid-template-columns: 5.15rem minmax(0, 1fr);
+        column-gap: .65rem;
+        padding-inline: .65rem;
+    }
 
-.pernambuco {
-    background-image: url('../../assets/img/pernambuco.jpg');
-    background-position: center;
-}
-
-.piaui {
-    background-image: url('../../assets/img/piaui.jpg');
-    background-position: center;
-}
-
-.rio-de-janeiro {
-    background-image: url('../../assets/img/rio-de-janeiro.jpg');
-    background-position: center;
-}
-
-.rio-grande-do-norte {
-    background-image: url('../../assets/img/rio-grande-do-norte.jpg');
-    background-position: center;
-}
-
-.rio-grande-do-sul {
-    background-image: url('../../assets/img/rio-grande-do-sul.jpg');
-    background-position: center;
-}
-
-.rondonia {
-    background-image: url('../../assets/img/rondonia.jpg');
-    background-position: center;
-}
-
-.roraima {
-    background-image: url('../../assets/img/roraima.jpg');
-    background-position: center;
-}
-
-.santa-catarina {
-    background-image: url('../../assets/img/santa-catarina.jpg');
-    background-position: center;
-}
-
-.sao-paulo {
-    background-image: url('../../assets/img/sao-paulo.jpg');
-    background-position: center;
-}
-
-.sergipe {
-    background-image: url('../../assets/img/sergipe.jpg');
-    background-position: center;
-}
-
-.tocantins {
-    background-image: url('../../assets/img/tocantins.jpg');
-    background-position: center;
+    .calendar-entry time {
+        grid-row: span 2;
+    }
 }
