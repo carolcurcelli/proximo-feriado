@@ -155,14 +155,17 @@ const holidaySite = (() => {
             const credits = await regionData('estados');
             if (!isCurrent()) return;
             const credit = credits.find(item => item.slug === regionName);
-            if (!credit) return;
+            if (!credit) {
+                showPhoto();
+                return;
+            }
             const link = document.createElement('a');
             link.href = credit.url;
             link.textContent = credit.author;
             showPhoto(regionName);
             author.replaceChildren('Fotografia por ', link);
         } catch {
-            // A fotografia padrão continua visível quando os créditos não carregam.
+            if (isCurrent()) showPhoto();
         }
     }
 

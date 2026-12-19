@@ -16,7 +16,6 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    isolation: isolate;
     background: #171717;
     color: var(--ink);
     font: 1rem/1.5 'Roboto', system-ui, sans-serif;
@@ -55,7 +54,7 @@ a {
 }
 
 .photo {
-    position: fixed;
+    position: absolute;
     z-index: -1;
     inset: 0;
     background-image: url('../img/holiday5.jpg');
@@ -70,21 +69,24 @@ a {
     background: rgb(0 0 0 / 15%);
 }
 
-.page, .ad {
+.ad {
     width: min(100% - 2rem, 50rem);
     margin-inline: auto;
+    overflow: clip;
 }
 
 .page {
+    position: relative;
+    isolation: isolate;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-block: clamp(1rem, 4vw, 3rem);
+    padding: clamp(1rem, 4vw, 3rem) 1rem;
 }
 
 .page--home {
-    min-height: calc(100svh - 2.75rem);
+    min-height: min(36rem, calc(100svh - 3rem));
     justify-content: center;
 }
 
@@ -94,14 +96,28 @@ a {
     border: 1px solid var(--line);
     border-radius: 4px;
     background: rgb(8 8 8 / 57%);
-    backdrop-filter: blur(12px);
     box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
 }
 
 .holiday {
     width: fit-content;
     max-width: min(100%, 38rem);
+    backdrop-filter: blur(12px);
     text-align: center;
+}
+
+.page--calendar .photo {
+    bottom: auto;
+    height: min(40rem, 100svh);
+}
+
+.page--calendar .photo::after {
+    background: linear-gradient(rgb(0 0 0 / 18%), #171717);
+}
+
+.calendar {
+    max-width: 50rem;
+    background: rgb(18 18 18 / 90%);
 }
 
 .holiday h1 {
@@ -145,16 +161,15 @@ a {
 }
 
 .calendar .filters {
-    margin-block: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    max-width: 27rem;
+    margin: 1.25rem auto;
 }
 
 .field {
     flex: 0 1 19rem;
     min-width: 0;
-}
-
-.field:has(#year) {
-    flex: 0 1 6rem;
 }
 
 .field label {
@@ -166,6 +181,7 @@ a {
 
 .field select {
     width: 100%;
+    min-width: 0;
     min-height: 2.75rem;
     padding: .45rem .65rem;
     border: 1px solid rgb(255 255 255 / 65%);
@@ -201,6 +217,15 @@ a {
 .page-nav {
     margin-top: .7rem;
     text-align: center;
+}
+
+.calendar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: -.35rem 0 .75rem;
+    text-align: left;
 }
 
 .page-nav a, .button {
@@ -259,6 +284,12 @@ a {
     border-bottom: 1px solid var(--line);
 }
 
+.calendar-entry:target {
+    scroll-margin-block-start: 1rem;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
 .calendar-entry time {
     display: grid;
     color: var(--muted);
@@ -280,6 +311,10 @@ a {
     font-size: .8rem;
 }
 
+.holiday-result[aria-busy="true"] {
+    opacity: .7;
+}
+
 .sharing {
     margin-top: 1.25rem;
     max-width: 100%;
@@ -296,11 +331,7 @@ a {
     font-size: .85rem;
 }
 
-.ad {
-    overflow-x: auto;
-}
-
-.ad ins {
+.ad ins, .ad ins > div, .ad iframe {
     max-width: 100%;
 }
 
@@ -332,11 +363,12 @@ a {
 }
 
 @media (max-width: 22rem) {
-    .calendar .field {
-        flex: 1 1 100%;
+    .calendar .filters {
+        grid-template-columns: minmax(0, 1fr) 4.75rem;
+        gap: .5rem;
     }
 
-    .calendar .field:has(#year) {
-        flex: 0 1 6rem;
+    .calendar-entry {
+        grid-template-columns: 5.25rem minmax(0, 1fr);
     }
 }

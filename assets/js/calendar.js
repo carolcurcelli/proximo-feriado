@@ -1,7 +1,10 @@
 (() => {
-    const { region, year, retry, syncURL, holidaysFor, format, message, showPhoto, showRegionalPhoto } = holidaySite;
+    const { region, year, today, retry, syncURL, holidaysFor, format, message, showPhoto, showRegionalPhoto } = holidaySite;
     const yearSelection = document.getElementById('year');
     const calendar = document.getElementById('calendar');
+    const upcomingLink = document.getElementById('jump-to-dates');
+    const calendarEnd = document.getElementById('calendar-end');
+    let displayedRegion = 'all';
     let latestRequest = 0;
 
     for (const optionYear of [year - 1, year, year + 1]) {
@@ -35,7 +38,8 @@
         return entry;
     }
 
-    function render(holidays) {
+    function render(holidays, selectedYear) {
+        const upcoming = selectedYear === year ? holidays.find(holiday => holiday.date >= today) : null;
         const content = document.createDocumentFragment();
         let previousMonth;
         let list;
@@ -54,9 +58,16 @@
                 content.append(section);
                 previousMonth = month;
             }
-            list.append(makeEntry(holiday));
+            const entry = makeEntry(holiday);
+            if (holiday === upcoming) {
+                entry.id = 'proximas-datas';
+                entry.tabIndex = -1;
+            }
+            list.append(entry);
         }
         calendar.replaceChildren(content);
+        upcomingLink.hidden = !upcoming;
+        calendarEnd.hidden = false;
     }
 
     async function update() {
@@ -64,21 +75,30 @@
         const selectedYear = Number(yearSelection.value);
         const selectedRegion = region.value;
         syncURL(selectedYear);
-        calendar.replaceChildren();
+        calendar.setAttribute('aria-busy', 'true');
         message(`Carregando o calendário de ${selectedYear}…`);
-        showPhoto();
-        if (selectedRegion !== 'all') {
-            showRegionalPhoto(selectedRegion, () => request === latestRequest);
+        if (selectedRegion !== displayedRegion) {
+            displayedRegion = selectedRegion;
+            if (selectedRegion === 'all') {
+                showPhoto();
+            } else {
+                showRegionalPhoto(selectedRegion, () => region.value === selectedRegion);
+            }
         }
 
         try {
             const holidays = await holidaysFor(selectedYear, selectedRegion);
             if (request !== latestRequest) return;
-            render(holidays);
+            render(holidays, selectedYear);
             message(`${holidays.length} datas em ${selectedYear}`);
         } catch {
             if (request !== latestRequest) return;
+            calendar.replaceChildren();
+            upcomingLink.hidden = true;
+            calendarEnd.hidden = true;
             message('Não foi possível carregar o calendário. Tente novamente.', { error: true });
+        } finally {
+            if (request === latestRequest) calendar.removeAttribute('aria-busy');
         }
     }
 
