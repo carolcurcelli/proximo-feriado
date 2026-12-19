@@ -25,9 +25,11 @@
         const request = ++latestRequest;
         const selectedRegion = region.value;
         syncURL();
-        result.hidden = true;
-        title.textContent = 'Qual é o próximo feriado?';
-        message('Carregando o próximo feriado…');
+        result.setAttribute('aria-busy', 'true');
+        const loading = result.hidden;
+        message(loading ? 'Carregando o próximo feriado…' : 'Atualizando o próximo feriado…', {
+            screenReaderOnly: !loading
+        });
 
         try {
             const holidays = await holidaysFor(year, selectedRegion);
@@ -52,8 +54,12 @@
             message(`${next.name}, ${date.textContent}. ${countdown.textContent}`, { screenReaderOnly: true });
         } catch {
             if (request !== latestRequest) return;
+            result.hidden = true;
+            title.textContent = 'Qual é o próximo feriado?';
             showPhoto();
             message('Não foi possível carregar os feriados. Tente novamente.', { error: true });
+        } finally {
+            if (request === latestRequest) result.removeAttribute('aria-busy');
         }
     }
 

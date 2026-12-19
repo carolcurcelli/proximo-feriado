@@ -40,15 +40,19 @@
     </head>
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-        <div class="photo" aria-hidden="true"></div>
         <main class="page page--calendar" id="conteudo" tabindex="-1">
+            <div class="photo" aria-hidden="true"></div>
             <section class="panel calendar" aria-labelledby="page-title">
+                <nav class="page-nav calendar-nav" aria-label="Navegação principal">
+                    <a href="./" data-region-link>Próximo feriado</a>
+                    <a href="#proximas-datas" id="jump-to-dates" hidden>Ir para próximas datas</a>
+                </nav>
                 <header class="calendar-heading">
                     <h1 id="page-title">Calendário de feriados</h1>
                     <p class="intro">Veja as datas e os dias da semana dos feriados nacionais e estaduais no Brasil.</p>
                     <div class="filters" id="filters" hidden>
                         <div class="field">
-                            <label for="state">Estado ou Distrito Federal</label>
+                            <label for="state">Estado ou DF</label>
                             <select name="estado" id="state">
                                 <option value="all">Brasil · datas nacionais</option>
                                 <option value="acre">Acre</option>
@@ -92,8 +96,8 @@
                     <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
                     <div id="calendar"></div>
                 </div>
-                <nav class="page-nav" aria-label="Navegação principal">
-                    <a href="./" data-region-link>Voltar para o próximo feriado</a>
+                <nav class="page-nav" aria-label="Navegação do calendário" id="calendar-end" hidden>
+                    <a href="#state">Voltar aos filtros</a>
                 </nav>
             </section>
             <section class="sharing" aria-label="Compartilhamento">
