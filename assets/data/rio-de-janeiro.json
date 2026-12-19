@@ -5,10 +5,9 @@
         "type": "estadual"
     },
     {
-        "date": "10-17",
-        "name": "Dia do Comércio",
-        "type": "estadual",
-        "comment": "Terceira segunda-feira de outubro"
+        "recurrence": { "month": 10, "weekday": 1, "occurrence": 3 },
+        "name": "Dia do Comerciário",
+        "type": "comercio"
     },
     {
         "date": "11-20",
