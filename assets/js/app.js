@@ -1,6 +1,7 @@
 (() => {
     const { region, year, today, retry, syncURL, holidaysFor, format, message, showPhoto, showRegionalPhoto } = holidaySite;
     const result = document.getElementById('result');
+    const title = document.getElementById('page-title');
     const name = document.getElementById('name');
     const date = document.getElementById('date');
     const countdown = document.getElementById('daysRemaining');
@@ -25,6 +26,7 @@
         const selectedRegion = region.value;
         syncURL();
         result.hidden = true;
+        title.textContent = 'Qual é o próximo feriado?';
         message('Carregando o próximo feriado…');
 
         try {
@@ -37,6 +39,7 @@
             if (request !== latestRequest) return;
 
             const days = (Date.parse(next.date) - Date.parse(today)) / 86400000;
+            title.textContent = selectedRegion === 'all' ? 'O próximo feriado nacional é' : 'O próximo feriado é';
             name.textContent = next.name;
             date.dateTime = next.date;
             date.textContent = format(next.date, 'full');

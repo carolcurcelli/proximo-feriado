@@ -30,7 +30,6 @@
         const kind = document.createElement('span');
         kind.className = 'holiday-kind';
         const kinds = { national: 'Nacional', estadual: 'Estadual', comercio: 'Comércio local' };
-        kind.classList.toggle('holiday-kind--regional', holiday.type !== 'national');
         kind.textContent = kinds[holiday.type];
         entry.append(date, name, kind);
         return entry;
