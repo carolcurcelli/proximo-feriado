@@ -84,6 +84,7 @@ a {
 }
 
 .page--home {
+    min-height: calc(100svh - 2.75rem);
     justify-content: center;
 }
 
@@ -293,6 +294,10 @@ a {
 .sharing p {
     margin-bottom: .6rem;
     font-size: .85rem;
+}
+
+.ad {
+    overflow-x: auto;
 }
 
 .ad ins {
