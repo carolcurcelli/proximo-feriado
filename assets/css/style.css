@@ -86,7 +86,6 @@ a {
 }
 
 .page--home {
-    min-height: min(36rem, calc(100svh - 3rem));
     justify-content: center;
 }
 
@@ -333,6 +332,10 @@ a {
 
 .ad ins, .ad ins > div, .ad iframe {
     max-width: 100%;
+}
+
+.ad ins[data-ad-status="unfilled"] {
+    display: none !important;
 }
 
 .disclaimer {
