@@ -8,12 +8,6 @@
         <link rel="canonical" href="https://qualproximoferiado.com.br/calendario">
         <link rel="icon" href="assets/img/favicon.png" type="image/png">
         <link rel="stylesheet" href="assets/css/style.css">
-        <style>
-            .ad_banner { display: block; width: 320px; height: 100px; }
-            @media (max-width: 319px) { .ad_banner { display: none; } }
-            @media (min-width: 500px) { .ad_banner { width: 468px; height: 60px; } }
-            @media (min-width: 800px) { .ad_banner { width: 728px; height: 90px; } }
-        </style>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -40,89 +34,81 @@
         
           gtag('config', 'G-LZ20HF2D78');
         </script>
-        <script src="assets/js/ads.js" defer></script>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1612691991066304"
+            data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
         <script src="https://platform-api.sharethis.com/js/sharethis.js#property=66017fa388484200124fca60&product=inline-share-buttons&source=platform" async></script>
     </head>
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-        <div class="site-content">
-            <main class="page page--calendar" id="conteudo" tabindex="-1">
-                <div class="photo" aria-hidden="true"></div>
-                <section class="panel calendar" aria-labelledby="page-title">
-                    <nav class="page-nav calendar-nav" aria-label="Navegação principal">
-                        <a href="./" data-region-link>Próximo feriado</a>
-                        <a href="#proximas-datas" id="jump-to-dates" hidden>Ir para próximas datas</a>
-                    </nav>
-                    <header class="calendar-heading">
-                        <h1 id="page-title">Calendário de feriados</h1>
-                        <p class="intro">Veja as datas e os dias da semana dos feriados nacionais e estaduais no Brasil.</p>
-                        <div class="filters" id="filters" hidden>
-                            <div class="field">
-                                <label for="state">Estado ou DF</label>
-                                <select name="estado" id="state">
-                                    <option value="all">Brasil · datas nacionais</option>
-                                    <option value="acre">Acre</option>
-                                    <option value="alagoas">Alagoas</option>
-                                    <option value="amapa">Amapá</option>
-                                    <option value="amazonas">Amazonas</option>
-                                    <option value="bahia">Bahia</option>
-                                    <option value="ceara">Ceará</option>
-                                    <option value="distrito-federal">Distrito Federal</option>
-                                    <option value="espirito-santo">Espírito Santo</option>
-                                    <option value="goias">Goiás</option>
-                                    <option value="maranhao">Maranhão</option>
-                                    <option value="mato-grosso">Mato Grosso</option>
-                                    <option value="mato-grosso-do-sul">Mato Grosso do Sul</option>
-                                    <option value="minas-gerais">Minas Gerais</option>
-                                    <option value="para">Pará</option>
-                                    <option value="paraiba">Paraíba</option>
-                                    <option value="parana">Paraná</option>
-                                    <option value="pernambuco">Pernambuco</option>
-                                    <option value="piaui">Piauí</option>
-                                    <option value="rio-de-janeiro">Rio de Janeiro</option>
-                                    <option value="rio-grande-do-norte">Rio Grande do Norte</option>
-                                    <option value="rio-grande-do-sul">Rio Grande do Sul</option>
-                                    <option value="rondonia">Rondônia</option>
-                                    <option value="roraima">Roraima</option>
-                                    <option value="santa-catarina">Santa Catarina</option>
-                                    <option value="sao-paulo">São Paulo</option>
-                                    <option value="sergipe">Sergipe</option>
-                                    <option value="tocantins">Tocantins</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="year">Ano</label>
-                                <select name="ano" id="year"></select>
-                            </div>
+        <main class="page page--calendar" id="conteudo" tabindex="-1">
+            <div class="photo" aria-hidden="true"></div>
+            <section class="panel calendar" aria-labelledby="page-title">
+                <nav class="page-nav calendar-nav" aria-label="Navegação principal">
+                    <a href="./" data-region-link>Próximo feriado</a>
+                    <a href="#proximas-datas" id="jump-to-dates" hidden>Ir para próximas datas</a>
+                </nav>
+                <header class="calendar-heading">
+                    <h1 id="page-title">Calendário de feriados</h1>
+                    <p class="intro">Veja as datas e os dias da semana dos feriados nacionais e estaduais no Brasil.</p>
+                    <div class="filters">
+                        <div class="field">
+                            <label for="state">Estado ou DF</label>
+                            <select name="estado" id="state" disabled>
+                                <option value="all">Brasil · datas nacionais</option>
+                                <option value="acre">Acre</option>
+                                <option value="alagoas">Alagoas</option>
+                                <option value="amapa">Amapá</option>
+                                <option value="amazonas">Amazonas</option>
+                                <option value="bahia">Bahia</option>
+                                <option value="ceara">Ceará</option>
+                                <option value="distrito-federal">Distrito Federal</option>
+                                <option value="espirito-santo">Espírito Santo</option>
+                                <option value="goias">Goiás</option>
+                                <option value="maranhao">Maranhão</option>
+                                <option value="mato-grosso">Mato Grosso</option>
+                                <option value="mato-grosso-do-sul">Mato Grosso do Sul</option>
+                                <option value="minas-gerais">Minas Gerais</option>
+                                <option value="para">Pará</option>
+                                <option value="paraiba">Paraíba</option>
+                                <option value="parana">Paraná</option>
+                                <option value="pernambuco">Pernambuco</option>
+                                <option value="piaui">Piauí</option>
+                                <option value="rio-de-janeiro">Rio de Janeiro</option>
+                                <option value="rio-grande-do-norte">Rio Grande do Norte</option>
+                                <option value="rio-grande-do-sul">Rio Grande do Sul</option>
+                                <option value="rondonia">Rondônia</option>
+                                <option value="roraima">Roraima</option>
+                                <option value="santa-catarina">Santa Catarina</option>
+                                <option value="sao-paulo">São Paulo</option>
+                                <option value="sergipe">Sergipe</option>
+                                <option value="tocantins">Tocantins</option>
+                            </select>
                         </div>
-                    </header>
-                    <div class="calendar-content">
-                        <p id="status" class="status" role="status"></p>
-                        <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
-                        <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
-                        <div id="calendar"></div>
+                        <div class="field">
+                            <label for="year">Ano</label>
+                            <select name="ano" id="year" disabled><option value="">—</option></select>
+                        </div>
                     </div>
-                    <nav class="page-nav" aria-label="Navegação do calendário" id="calendar-end" hidden>
-                        <a href="#state">Voltar aos filtros</a>
-                    </nav>
-                </section>
-                <section class="sharing" aria-label="Compartilhamento">
-                    <p>Compartilhe</p>
-                    <div class="sharethis-inline-share-buttons"></div>
-                </section>
-            </main>
-            <footer class="disclaimer">
-                <p id="author">Fotografia fornecida por <a href="https://www.pexels.com/" rel="nofollow">Pexels</a></p>
-                <p>Datas fornecidas por <a href="https://brasilapi.com.br/" rel="nofollow">BrasilAPI</a></p>
-                <p>Desenvolvido por <a href="https://carolsantos.dev/">Carol Curcelli</a></p>
-            </footer>
-        </div>
-        <aside class="ad" aria-label="Publicidade">
-            <template id="ad-template">
-                <ins class="adsbygoogle ad_banner"
-                    data-ad-client="ca-pub-1612691991066304"
-                    data-ad-slot="3902712609"></ins>
-            </template>
-        </aside>
+                </header>
+                <div class="calendar-content">
+                    <p id="status" class="status" role="status"></p>
+                    <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
+                    <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
+                    <div id="calendar" aria-busy="true"></div>
+                </div>
+                <nav class="page-nav" aria-label="Navegação do calendário" id="calendar-end" hidden>
+                    <a href="#state">Voltar aos filtros</a>
+                </nav>
+            </section>
+            <section class="sharing" aria-label="Compartilhamento">
+                <p>Compartilhe</p>
+                <div class="sharethis-inline-share-buttons"></div>
+            </section>
+        </main>
+        <footer class="disclaimer">
+            <p id="author">Fotografia fornecida por <a href="https://www.pexels.com/" rel="nofollow">Pexels</a></p>
+            <p>Datas fornecidas por <a href="https://brasilapi.com.br/" rel="nofollow">BrasilAPI</a></p>
+            <p>Desenvolvido por <a href="https://carolsantos.dev/">Carol Curcelli</a></p>
+        </footer>
     </body>
 </html>

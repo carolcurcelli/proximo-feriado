@@ -64,8 +64,8 @@
         }
     }
 
-    document.getElementById('filters').hidden = false;
     region.addEventListener('change', update);
     retry.addEventListener('click', update);
+    region.disabled = false;
     update();
 })();
