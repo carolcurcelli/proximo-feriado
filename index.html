@@ -45,19 +45,32 @@
           gtag('config', 'G-LZ20HF2D78');
         </script>
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1612691991066304"
-        crossorigin="anonymous"></script>
+            data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
         <script src="https://platform-api.sharethis.com/js/sharethis.js#property=66017fa388484200124fca60&product=inline-share-buttons&source=platform" async></script>
     </head>
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <main class="page page--home" id="conteudo" tabindex="-1">
             <div class="photo" aria-hidden="true"></div>
-            <section class="panel holiday" aria-labelledby="page-title">
-                <div class="filters" id="filters" hidden>
+            <section class="holiday" aria-labelledby="page-title">
+                <h1 id="page-title">Qual é o próximo feriado?</h1>
+                <div class="holiday-details">
+                    <div class="holiday-feedback">
+                        <p id="status" class="status" role="status"></p>
+                        <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
+                        <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
+                    </div>
+                    <div class="holiday-result" id="result" hidden>
+                        <h2 id="name"></h2>
+                        <p class="holiday-date"><time id="date"></time></p>
+                        <p class="holiday-countdown" id="daysRemaining"></p>
+                    </div>
+                </div>
+                <div class="filters">
                     <div class="field">
                         <label for="state">Estado ou Distrito Federal</label>
-                        <select name="estado" id="state">
-                            <option value="all">Brasil · datas nacionais</option>
+                        <select name="estado" id="state" disabled>
+                            <option value="all">Feriados nacionais</option>
                             <option value="acre">Acre</option>
                             <option value="alagoas">Alagoas</option>
                             <option value="amapa">Amapá</option>
@@ -88,16 +101,8 @@
                         </select>
                     </div>
                 </div>
-                <h1 id="page-title">Qual é o próximo feriado?</h1>
-                <p id="status" class="status" role="status"></p>
-                <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
-                <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
-                <div class="holiday-result" id="result" hidden>
-                    <h2 id="name"></h2>
-                    <p class="holiday-date"><time id="date"></time> <span id="daysRemaining"></span></p>
-                </div>
                 <nav class="page-nav" aria-label="Navegação principal">
-                    <a href="./calendario" data-region-link>Ver calendário de feriados</a>
+                    <a href="./calendario" data-region-link>Ver calendário</a>
                 </nav>
             </section>
             <section class="sharing" aria-label="Compartilhamento">
@@ -105,17 +110,6 @@
                 <div class="sharethis-inline-share-buttons"></div>
             </section>
         </main>
-        <aside class="ad" aria-label="Publicidade">
-            <ins class="adsbygoogle"
-                style="display:block"
-                data-ad-client="ca-pub-1612691991066304"
-                data-ad-slot="3902712609"
-                data-ad-format="auto"
-                data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </aside>
         <footer class="disclaimer">
             <p id="author">Fotografia fornecida por <a href="https://www.pexels.com/" rel="nofollow">Pexels</a></p>
             <p>Datas fornecidas por <a href="https://brasilapi.com.br/" rel="nofollow">BrasilAPI</a></p>

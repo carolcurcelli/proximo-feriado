@@ -11,11 +11,11 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
     margin: 0;
-    display: flex;
-    flex-direction: column;
     background: #171717;
     color: var(--ink);
     font: 1rem/1.5 'Roboto', system-ui, sans-serif;
@@ -69,12 +69,6 @@ a {
     background: rgb(0 0 0 / 15%);
 }
 
-.ad {
-    width: min(100% - 2rem, 50rem);
-    margin-inline: auto;
-    overflow: clip;
-}
-
 .page {
     position: relative;
     isolation: isolate;
@@ -86,8 +80,20 @@ a {
 }
 
 .page--home {
-    min-height: min(36rem, calc(100svh - 3rem));
-    justify-content: center;
+    align-items: flex-start;
+    --holiday-name-size: clamp(3rem, 1.5rem + 6vw, 8rem);
+    --holiday-date-size: clamp(1rem, .925rem + .4vw, 1.25rem);
+    --holiday-countdown-size: clamp(1.25rem, 1.1rem + .65vw, 1.65rem);
+    padding: clamp(1.75rem, calc(50svh - 15rem), 13rem) clamp(1rem, 9vw, 10rem) 1.75rem;
+}
+
+.page--home .photo::after {
+    background: linear-gradient(
+        90deg,
+        rgb(0 0 0 / 82%) 0%,
+        rgb(0 0 0 / 72%) 55%,
+        rgb(0 0 0 / 6%) 90%
+    );
 }
 
 .panel {
@@ -100,10 +106,7 @@ a {
 }
 
 .holiday {
-    width: fit-content;
-    max-width: min(100%, 38rem);
-    backdrop-filter: blur(12px);
-    text-align: center;
+    width: min(100%, 43vw, 38rem);
 }
 
 .page--calendar .photo {
@@ -121,21 +124,47 @@ a {
 }
 
 .holiday h1 {
-    font-size: 1rem;
+    font-size: clamp(1.125rem, 1rem + .6vw, 1.6rem);
     font-weight: 400;
 }
 
-.holiday-result h2, .calendar h1 {
-    font: 400 clamp(2.5rem, 2rem + 2.5vw, 4rem)/1 var(--display-font);
-    overflow-wrap: anywhere;
+.holiday-details {
+    display: grid;
+    min-block-size: calc(
+        1.75rem + .9 * var(--holiday-name-size) +
+        1.5 * var(--holiday-date-size) + 1.5 * var(--holiday-countdown-size)
+    );
+}
+
+.holiday-feedback, .holiday-result {
+    grid-area: 1 / 1;
+    align-self: start;
 }
 
 .holiday-result h2 {
-    margin-block: .3rem .5rem;
+    margin-block: .55rem .95rem;
+    font: 400 var(--holiday-name-size)/.9 var(--display-font);
+    overflow-wrap: anywhere;
 }
 
-.holiday-date span::before {
-    content: ' · ';
+.holiday-result .holiday-name--long {
+    font-size: clamp(2.65rem, 1.45rem + 3.3vw, 4.65rem);
+    line-height: 1;
+}
+
+.holiday-date {
+    font-size: var(--holiday-date-size);
+}
+
+.holiday-countdown {
+    margin-top: .25rem;
+    font-size: var(--holiday-countdown-size);
+    font-weight: 700;
+}
+
+.calendar h1 {
+    font: 400 clamp(2.5rem, 2rem + 2.5vw, 4rem)/1 var(--display-font);
+    overflow-wrap: anywhere;
 }
 
 .calendar-heading {
@@ -157,7 +186,8 @@ a {
 }
 
 .holiday .filters {
-    margin-bottom: 1.25rem;
+    justify-content: flex-start;
+    margin-top: 1.25rem;
 }
 
 .calendar .filters {
@@ -220,12 +250,17 @@ a {
 }
 
 .calendar-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: .25rem;
     margin: -.35rem 0 .75rem;
     text-align: left;
+}
+
+.calendar-nav a:last-child {
+    justify-self: end;
+    text-align: right;
 }
 
 .page-nav a, .button {
@@ -239,6 +274,21 @@ a {
 
 .page-nav a:hover {
     color: #bde0f7;
+}
+
+.holiday .page-nav {
+    margin-top: .3rem;
+    text-align: left;
+}
+
+.holiday .page-nav a {
+    padding-inline: 0;
+    color: #ffd593;
+    font-size: 1rem;
+}
+
+.holiday .page-nav a:hover {
+    color: #ffe6be;
 }
 
 .button {
@@ -317,22 +367,30 @@ a {
 
 .sharing {
     margin-top: 1.25rem;
+    min-block-size: 4rem;
     max-width: 100%;
     text-align: center;
     text-shadow: 0 1px 4px #000;
 }
 
+.page--home .sharing {
+    margin-top: .75rem;
+    text-align: left;
+}
+
 .sharing:has(.sharethis-inline-share-buttons:empty) {
-    display: none;
+    visibility: hidden;
+}
+
+@media (scripting: enabled) {
+    .calendar-content:has(#calendar[aria-busy="true"]:empty) {
+        min-block-size: max(5rem, calc(100svh - 12rem));
+    }
 }
 
 .sharing p {
     margin-bottom: .6rem;
     font-size: .85rem;
-}
-
-.ad ins, .ad ins > div, .ad iframe {
-    max-width: 100%;
 }
 
 .disclaimer {
@@ -349,6 +407,29 @@ a {
 
 .disclaimer a {
     color: #8acaf4;
+}
+
+@media (max-width: 48rem) {
+    .page--home {
+        --holiday-name-size: clamp(3rem, 10vw, 5rem);
+        padding-inline: clamp(1.125rem, 5vw, 2.5rem);
+    }
+
+    .page--home .photo {
+        background-position: 62% center;
+    }
+
+    .page--home .photo::after {
+        background: linear-gradient(90deg, rgb(0 0 0 / 82%), rgb(0 0 0 / 72%));
+    }
+
+    .holiday {
+        width: min(100%, 32rem);
+    }
+
+    .holiday-result .holiday-name--long {
+        font-size: clamp(2.4rem, 6vw, 3.6rem);
+    }
 }
 
 @media (max-width: 34rem) {

@@ -7,6 +7,7 @@
     let displayedRegion = 'all';
     let latestRequest = 0;
 
+    yearSelection.replaceChildren();
     for (const optionYear of [year - 1, year, year + 1]) {
         yearSelection.add(new Option(optionYear, optionYear));
     }
@@ -102,9 +103,10 @@
         }
     }
 
-    document.getElementById('filters').hidden = false;
     region.addEventListener('change', update);
     yearSelection.addEventListener('change', update);
     retry.addEventListener('click', update);
+    region.disabled = false;
+    yearSelection.disabled = false;
     update();
 })();
