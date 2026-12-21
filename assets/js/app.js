@@ -43,6 +43,7 @@
             const days = (Date.parse(next.date) - Date.parse(today)) / 86400000;
             title.textContent = selectedRegion === 'all' ? 'O próximo feriado nacional é' : 'O próximo feriado é';
             name.textContent = next.name;
+            name.classList.toggle('holiday-name--long', next.name.length > 24);
             date.dateTime = next.date;
             date.textContent = format(next.date, 'full');
             countdown.textContent = days === 0 ? 'É hoje!' : days === 1 ? 'É amanhã!' : `Faltam ${days} dias`;

@@ -52,12 +52,21 @@
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
         <main class="page page--home" id="conteudo" tabindex="-1">
             <div class="photo" aria-hidden="true"></div>
-            <section class="panel holiday" aria-labelledby="page-title">
+            <section class="holiday" aria-labelledby="page-title">
+                <h1 id="page-title">Qual é o próximo feriado?</h1>
+                <p id="status" class="status" role="status"></p>
+                <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
+                <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
+                <div class="holiday-result" id="result" hidden>
+                    <h2 id="name"></h2>
+                    <p class="holiday-date"><time id="date"></time></p>
+                    <p class="holiday-countdown" id="daysRemaining"></p>
+                </div>
                 <div class="filters" id="filters" hidden>
                     <div class="field">
                         <label for="state">Estado ou Distrito Federal</label>
                         <select name="estado" id="state">
-                            <option value="all">Brasil · datas nacionais</option>
+                            <option value="all">Feriados nacionais</option>
                             <option value="acre">Acre</option>
                             <option value="alagoas">Alagoas</option>
                             <option value="amapa">Amapá</option>
@@ -88,16 +97,8 @@
                         </select>
                     </div>
                 </div>
-                <h1 id="page-title">Qual é o próximo feriado?</h1>
-                <p id="status" class="status" role="status"></p>
-                <button type="button" class="button" id="retry" hidden>Tentar novamente</button>
-                <noscript><p>Ative o JavaScript para consultar as datas e escolher um estado.</p></noscript>
-                <div class="holiday-result" id="result" hidden>
-                    <h2 id="name"></h2>
-                    <p class="holiday-date"><time id="date"></time> <span id="daysRemaining"></span></p>
-                </div>
                 <nav class="page-nav" aria-label="Navegação principal">
-                    <a href="./calendario" data-region-link>Ver calendário de feriados</a>
+                    <a href="./calendario" data-region-link>Ver calendário</a>
                 </nav>
             </section>
             <section class="sharing" aria-label="Compartilhamento">
