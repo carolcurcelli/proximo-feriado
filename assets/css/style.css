@@ -11,14 +11,17 @@
 }
 
 body {
-    min-height: 100vh;
-    min-height: 100svh;
     margin: 0;
-    display: flex;
-    flex-direction: column;
     background: #171717;
     color: var(--ink);
     font: 1rem/1.5 'Roboto', system-ui, sans-serif;
+}
+
+.site-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
 }
 
 [hidden] {
@@ -70,9 +73,12 @@ a {
 }
 
 .ad {
-    width: min(100% - 2rem, 50rem);
+    width: min(100%, 50rem);
     margin-inline: auto;
-    overflow: clip;
+}
+
+.ad ins {
+    margin-inline: auto;
 }
 
 .page {
